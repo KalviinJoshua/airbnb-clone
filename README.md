@@ -1,59 +1,50 @@
-# Airbnb Clone Full-Stack Property Booking Platform
+# Airbnb Clone — Full-Stack Property Booking Platform
 
 **Sapphire IQ | Full Stack Developer Internship Project**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?logo=vercel)](https://airbnb-clone-hazel-one-99.vercel.app/) [![Backend](https://img.shields.io/badge/API-Render-46E3B7?logo=render)](https://airbnb-clone-api-mglh.onrender.com/api/health) [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/) [![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white)](https://nodejs.org/) [![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-
-A responsive, full-stack accommodation discovery and reservation application inspired by Airbnb. Guests can explore properties, view location maps, manage reservations, and read reviews. Authorized hosts can publish and manage their listings. The application is deployed with a React frontend on **Vercel**, an Express API on **Render**, and a **MongoDB Atlas** database.
+A full-stack accommodation discovery and booking application inspired by Airbnb. Guests can browse listings, view property locations on interactive maps, manage bookings, and submit reviews for eligible stays, while authorized hosts can publish and manage listings. The application is deployed with a React frontend on Vercel, a Node.js/Express API on Render, and a MongoDB Atlas database.
 
 ## Live Links
 
 | Resource | URL |
 | --- | --- |
-| Application | https://airbnb-clone-hazel-one-99.vercel.app/ |
-| Backend health check | https://airbnb-clone-api-mglh.onrender.com/api/health |
-| Source code | https://github.com/KalviinJoshua/airbnb-clone |
+| Live Application | https://airbnb-clone-hazel-one-99.vercel.app/ |
+| Backend Health Check | https://airbnb-clone-api-mglh.onrender.com/api/health |
+| Source Code | https://github.com/KalviinJoshua/airbnb-clone |
 
-> The backend uses Render's free service tier, which can introduce a delay on the first request after inactivity.
+> Note: The backend runs on Render's free tier, so the first request after inactivity may experience a cold-start delay.
 
 ## Features
 
-### Guest experience
-- Account registration and login with JWT-based authentication and hashed passwords.
-- Browse property listings and view property details, images, location, and nightly pricing.
-- Search/filter accommodation listings.
-- Book available dates with server-calculated reservation totals.
-- View, update, and cancel your own bookings.
-- Reject overlapping reservations for the same listing under normal sequential requests.
-- View listing reviews and ratings; review submission requires an eligible completed stay.
-- Explore property locations using **Leaflet**, **OpenStreetMap**, and **Nominatim** geocoding.
-- Responsive UI for desktop and mobile devices.
+### Guest
+- Account registration and login using JWT authentication and `bcryptjs` password hashing.
+- Browse and search/filter property listings with images, location details, and nightly pricing.
+- Interactive property maps powered by Leaflet, OpenStreetMap, and Nominatim geocoding.
+- Create bookings with server-calculated totals and sequential overlap validation.
+- View, update, and cancel personal bookings from **My Bookings**.
+- Read listing reviews and submit reviews for eligible completed stays.
+- Responsive layout across desktop and mobile viewports.
 
-### Host experience
-- Host privileges require an authorization passcode or trusted server-side authorization.
-- Role-restricted Host Dashboard.
-- Create, view, edit, and delete listings owned by the host.
-- Manage published property information and pricing.
+### Host
+- Role-restricted **Host Dashboard** accessible after server-side host authorization.
+- Create, edit, and delete listings owned by the host.
 
-### Backend and security
-- REST API with Express and Mongoose.
-- Protected endpoints using JWT middleware.
-- Role-based host authorization and listing ownership controls.
-- Booking ownership and review eligibility checks.
-- Configurable production CORS allowlist and request-size limit.
-- Environment validation, production error handling, and database-aware health endpoint.
+### Backend
+- REST API built with Express and Mongoose.
+- JWT authentication middleware, host role enforcement, and resource ownership checks.
+- Startup environment validation (`validateEnv`), production CORS allowlist, 10 KB JSON payload limit, and error masking in production.
+- Database-aware `/api/health` endpoint reporting uptime and MongoDB connection state.
 
 ## Technology Stack
 
 | Layer | Technologies |
 | --- | --- |
-| Frontend | React 18, JavaScript, Vite 5, React Router 6, CSS |
-| Maps | Leaflet, OpenStreetMap, Nominatim |
+| Frontend | React 18, Vite 5, React Router 6, CSS |
+| Maps | Leaflet 1.9.4, OpenStreetMap, Nominatim |
 | Backend | Node.js, Express 4, REST API |
 | Database | MongoDB Atlas, Mongoose 8 |
-| Authentication | JWT, bcryptjs |
+| Authentication & Security | jsonwebtoken, bcryptjs, cors, dotenv |
 | Deployment | Vercel (frontend), Render (backend), MongoDB Atlas (database) |
-| Development | VS Code, Git, GitHub, npm |
 
 ## System Architecture
 
@@ -66,81 +57,71 @@ flowchart TD
     F --> M[Leaflet + OpenStreetMap<br/>Nominatim geocoding]
 ```
 
-**Typical booking flow:** The user signs in â†’ opens a listing â†’ selects dates â†’ the frontend submits an authenticated booking request â†’ the API validates availability and calculates pricing â†’ MongoDB stores the reservation â†’ My Bookings displays the result.
+**Booking flow:** An authenticated user selects dates on a listing page, the client sends a `POST /api/bookings` request, the API checks date availability and calculates the total, MongoDB stores the booking, and **My Bookings** displays the updated reservation.
 
 ## Project Structure
 
-    airbnb-clone/
-    |
-    +-- client/
-    |   +-- src/
-    |   |   +-- components/
-    |   |   +-- context/
-    |   |   +-- pages/
-    |   |   +-- App.jsx
-    |   +-- .env.example
-    |   +-- vercel.json
-    |   +-- package.json
-    |
-    +-- server/
-    |   +-- src/
-    |   |   +-- config/
-    |   |   +-- controllers/
-    |   |   +-- middleware/
-    |   |   +-- routes/
-    |   +-- server.js
-    |   +-- .env.example
-    |   +-- package.json
-    |
-    +-- docs/
-    |   +-- screenshots/
-    |
-    +-- README.md
+```text
+airbnb-clone/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   └── App.jsx
+│   ├── .env.example
+│   ├── package.json
+│   └── vercel.json
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   └── routes/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+├── docs/
+│   └── screenshots/
+└── README.md
+```
 
 ## API Reference
 
 **Base URL:** `https://airbnb-clone-api-mglh.onrender.com/api`
 
-Use `Authorization: Bearer <JWT>` for protected endpoints.
+Protected endpoints require the header `Authorization: Bearer <JWT>`.
 
-| Method | Endpoint | Access | Purpose |
+| Method | Endpoint | Authentication | Description |
 | --- | --- | --- | --- |
-| GET | `/health` | Public | API and database health |
-| POST | `/auth/register` | Public | Create an account |
-| POST | `/auth/login` | Public | Authenticate and receive a token |
-| POST | `/auth/upgrade-to-host` | Signed-in user + host authorization | Activate host privileges |
-| GET | `/listings` | Public | Browse listings |
-| GET | `/listings/:id` | Public | Get listing details |
-| POST | `/listings` | Host | Create listing |
-| PUT | `/listings/:id` | Owning host | Update listing |
-| DELETE | `/listings/:id` | Owning host | Delete listing |
-| GET | `/bookings` | Authenticated | View account bookings |
-| GET | `/bookings/:id` | Authorized user | View booking details |
-| POST | `/bookings` | Authenticated | Create booking |
-| PUT | `/bookings/:id` | Authorized user | Update booking |
-| DELETE | `/bookings/:id` | Authorized user | Cancel/delete booking |
-| GET | `/reviews/listing/:listingId` | Public | Reviews for a listing |
-| GET | `/reviews/:id` | Public | Review details |
-| POST | `/reviews` | Authenticated + eligible | Submit review |
-| PUT | `/reviews/:id` | Authorized user | Update review |
-| DELETE | `/reviews/:id` | Authorized user | Delete review |
+| `GET` | `/health` | Public | Returns API uptime and MongoDB connection status (`503` if disconnected) |
+| `POST` | `/auth/register` | Public | Register a new user account |
+| `POST` | `/auth/login` | Public | Authenticate user and return a JWT |
+| `POST` | `/auth/upgrade-to-host` | JWT + Host secret/trusted email | Upgrade an authenticated account to host role |
+| `GET` | `/listings` | Public | Retrieve property listings |
+| `GET` | `/listings/:id` | Public | Retrieve details for a specific listing |
+| `POST` | `/listings` | JWT + Host role | Create a new property listing |
+| `PUT` | `/listings/:id` | JWT + Owning host | Update an owned listing |
+| `DELETE` | `/listings/:id` | JWT + Owning host | Delete an owned listing |
+| `GET` | `/bookings` | JWT | Retrieve bookings for the authenticated user |
+| `GET` | `/bookings/:id` | JWT + Authorized user | Retrieve a specific booking |
+| `POST` | `/bookings` | JWT | Create a new booking with server-calculated pricing |
+| `PUT` | `/bookings/:id` | JWT + Authorized user | Update an existing booking |
+| `DELETE` | `/bookings/:id` | JWT + Authorized user | Cancel/delete a booking |
+| `GET` | `/reviews/listing/:listingId` | Public | Retrieve reviews for a listing |
+| `GET` | `/reviews/:id` | Public | Retrieve a single review by ID |
+| `POST` | `/reviews` | JWT + Eligible stay | Submit a review for a completed stay |
+| `PUT` | `/reviews/:id` | JWT + Authorized user | Update a review |
+| `DELETE` | `/reviews/:id` | JWT + Authorized user | Delete a review |
 
-**Example health check:**
+**Common status codes:** `401` (missing or invalid token), `403` (insufficient permissions), `404` (resource not found), `409` (overlapping booking dates).
 
-```bash
-curl https://airbnb-clone-api-mglh.onrender.com/api/health
-```
-
-A healthy response reports `status: "ok"` and `database: "connected"`. The endpoint returns HTTP 503 if MongoDB is disconnected.
-
-**Representative error responses:** `401` for missing/invalid authentication, `403` for forbidden actions, `404` for missing resources, and `409` for overlapping reservations. Exact responses depend on the operation.
-
-## Local Development
+## Getting Started
 
 ### Prerequisites
-- Node.js (Node 22 recommended; deployed backend configured with Node 22.16.0)
+- Node.js (v22 recommended; production backend targets `22.16.0`)
 - npm
-- MongoDB Atlas cluster or accessible MongoDB database
+- MongoDB Atlas cluster or local MongoDB instance
 - Git
 
 ### 1. Clone the repository
@@ -150,105 +131,72 @@ git clone https://github.com/KalviinJoshua/airbnb-clone.git
 cd airbnb-clone
 ```
 
-### 2. Configure and run the backend
+### 2. Backend setup (`server`)
 
 ```bash
 cd server
 npm install
 ```
 
-Copy `server/.env.example` to `server/.env` and configure:
-
-```dotenv
-PORT=5000
-NODE_ENV=development
-CORS_ORIGIN=http://localhost:5173
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_long_random_secret_at_least_32_characters
-JWT_EXPIRES_IN=7d
-HOST_REGISTRATION_SECRET=your_strong_private_host_passcode
-TRUSTED_HOST_EMAILS=
-```
-
-Start the API:
+Copy `server/.env.example` to `server/.env`, fill in your values (see [Environment Variables](#environment-variables)), and start the development server:
 
 ```bash
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`; check `http://localhost:5000/api/health`.
+The API runs on `http://localhost:5000`. Verify it at `http://localhost:5000/api/health`.
 
-### 3. Configure and run the frontend
+### 3. Frontend setup (`client`)
 
-In a **second terminal** from the repository root:
+In a second terminal from the repository root:
 
 ```bash
 cd client
 npm install
 ```
 
-Copy `client/.env.example` to `client/.env`:
-
-```dotenv
-VITE_API_URL=http://localhost:5000/api
-```
-
-Start the frontend:
+Copy `client/.env.example` to `client/.env`, set `VITE_API_URL=http://localhost:5000/api`, and start the Vite dev server:
 
 ```bash
 npm run dev
 ```
 
-Open the URL displayed by Vite (typically `http://localhost:5173`).
-
-### 4. Production build check
+Open the local URL printed by Vite (typically `http://localhost:5173`). To verify a production build locally:
 
 ```bash
-cd client
 npm run build
 ```
 
-> Never commit `.env` files, MongoDB credentials, JWT secrets, or host passcodes. Variables prefixed with `VITE_` are exposed to browser builds and must not contain secrets.
+## Environment Variables
+
+Never commit `.env` files or real credentials to version control.
+
+### Backend (`server/.env`)
+
+| Variable | Required | Description | Example |
+| --- | --- | --- | --- |
+| `PORT` | No | Server port (defaults to `5000`) | `5000` |
+| `NODE_ENV` | No | Runtime mode (`development` or `production`) | `development` |
+| `CORS_ORIGIN` | In prod | Comma-separated allowed frontend origins (no `*` in production) | `http://localhost:5173` |
+| `MONGO_URI` | Yes | MongoDB connection string (`mongodb://` or `mongodb+srv://`) | `mongodb+srv://<user>:<pass>@cluster0.mongodb.net/<db>` |
+| `JWT_SECRET` | Yes | Secret key for signing JWTs (32+ characters recommended) | `your_long_random_secret` |
+| `JWT_EXPIRES_IN` | No | JWT expiration duration | `7d` |
+| `HOST_REGISTRATION_SECRET` | For host elevation | Passcode required to upgrade an account to host | `your_host_passcode` |
+| `TRUSTED_HOST_EMAILS` | No | Optional comma-separated list of pre-authorized host emails | `host@example.com` |
+
+### Frontend (`client/.env`)
+
+| Variable | Required | Description | Example |
+| --- | --- | --- | --- |
+| `VITE_API_URL` | Yes | Base URL of the backend API including `/api` | `http://localhost:5000/api` |
+
+> **Security note:** Variables prefixed with `VITE_` are embedded into the client bundle and exposed to the browser. Never place secrets or database credentials in `client/.env`.
 
 ## Deployment
 
-### Frontend â€” Vercel
-1. Import the GitHub repository into Vercel.
-2. Set **Root Directory** to `client`.
-3. Framework: **Vite**; build command: `npm run build`; output directory: `dist`.
-4. Set the environment variable:
-
-   ```dotenv
-   VITE_API_URL=https://airbnb-clone-api-mglh.onrender.com/api
-   ```
-
-5. Deploy. `client/vercel.json` rewrites client-side routes to `index.html` to support direct navigation and refreshes.
-
-### Backend â€” Render
-1. Create a Node.js web service connected to the GitHub repository.
-2. Set **Root Directory** to `server`.
-3. Build command: `npm install`; start command: `npm start`.
-4. Configure Render environment variables (secrets only in the Render dashboard):
-
-   ```dotenv
-   NODE_ENV=production
-   NODE_VERSION=22.16.0
-   CORS_ORIGIN=https://airbnb-clone-hazel-one-99.vercel.app
-   MONGO_URI=your_mongodb_atlas_uri
-   JWT_SECRET=your_long_random_secret
-   JWT_EXPIRES_IN=7d
-   HOST_REGISTRATION_SECRET=your_strong_private_host_passcode
-   ```
-
-5. Set the health-check path to `/api/health`.
-6. In MongoDB Atlas Network Access, allow the Render service's current outbound IP ranges, and maintain those entries if infrastructure changes. Avoid broad public access when practical.
-7. Verify the health endpoint and test frontend-to-API communication.
-
-### Database â€” MongoDB Atlas
-- Create a cluster and database user with appropriate permissions.
-- Use the Atlas application connection string as `MONGO_URI`.
-- Configure network access for the deployed backend.
-- Keep credentials outside source control and rotate them if exposed.
+- **Frontend (Vercel):** Root directory set to `client`, framework preset **Vite**, build command `npm run build`, output directory `dist`. `VITE_API_URL` is set to `https://airbnb-clone-api-mglh.onrender.com/api`. `client/vercel.json` rewrites all routes to `/index.html` for client-side routing.
+- **Backend (Render):** Root directory set to `server`, build command `npm install`, start command `npm start`, `NODE_VERSION=22.16.0`, `NODE_ENV=production`, `CORS_ORIGIN=https://airbnb-clone-hazel-one-99.vercel.app`, and health check path `/api/health`. Secrets (`MONGO_URI`, `JWT_SECRET`, `HOST_REGISTRATION_SECRET`) are configured in the Render dashboard.
+- **Database (MongoDB Atlas):** Dedicated cluster with database user credentials and network access configured for the Render service.
 
 ## Screenshots
 
@@ -270,59 +218,34 @@ npm run build
 ### 6. Create New Listing
 ![Create Listing](docs/screenshots/create-listing.png)
 
-## Manual Test Results
+## Testing
 
-The following checks were reported successful on the deployed application:
+No automated test suite is currently configured in this repository. The following **manual functional checks** were executed against the deployed application:
 
-| Test | Result |
+| Check | Result |
 | --- | --- |
 | Login and session persistence | Passed |
 | Booking creation and display in My Bookings | Passed |
 | Overlapping-date rejection (sequential requests) | Passed |
-| Booking date update | Passed |
-| Booking cancellation | Passed |
+| Booking date update and cancellation | Passed |
 | Map and property marker rendering | Passed |
-| Rejection of reviews without eligible completed stay | Passed |
+| Rejection of reviews without an eligible completed stay | Passed |
 | Host authorization and dashboard access | Passed |
-| Host listing creation, editing, deletion | Passed |
-| Guest/unauthenticated route restrictions | Passed |
-| Unauthenticated bookings API request returns 401 | Passed |
-| API health, listing retrieval, refresh and console checks | Passed |
+| Host listing creation, editing, and deletion | Passed |
+| Guest and unauthenticated route restrictions | Passed |
+| Unauthenticated `/api/bookings` request returns `401` | Passed |
+| API health check, listing retrieval, page refresh, and console checks | Passed |
 
-These are **manual functional checks**, not a comprehensive penetration test or full automated test suite.
+## Known Limitations
 
-## Known Limitations and Future Improvements
-
-1. **Concurrent booking requests:** Sequential overlap checks passed, but simultaneous requests may require a concurrency-safe/atomic reservation mechanism to prevent race conditions.
-2. **Review lifecycle:** Rejection of an ineligible review was verified; successful review creation following a genuinely completed stay still needs an end-to-end test.
-3. **Authorization depth:** UI restrictions and unauthenticated API protection were checked. Cross-account ownership and IDOR tests should be automated for bookings, listings, and reviews.
-4. **Free-tier cold starts:** The Render service can take additional time to respond after inactivity.
-5. **Dependency maintenance:** Re-run `npm audit` for both applications and update vulnerable dependencies after compatibility testing.
-6. **Test automation:** Add API integration tests, frontend component tests, and an end-to-end suite (for example, Playwright).
-7. **Production maturity:** Consider rate limiting, stronger request validation, observability, accessible UI testing, image hosting, and a scalable booking transaction strategy.
-
-## Security Notes
-
-- Passwords are hashed with bcryptjs; API access is authenticated using JWTs.
-- Backend secrets belong in environment variables, never in frontend bundles or source control.
-- Host elevation requires a trusted server-side authorization mechanism.
-- Production CORS is configured for explicit frontend origins.
-- Authorization must be enforced by the API even when the frontend hides restricted controls.
-- This internship project should not be interpreted as independently security-certified.
+- **Concurrent booking requests:** Sequential overlap checks are verified, but simultaneous requests for the same dates would benefit from an atomic/transactional reservation strategy to prevent race conditions.
+- **Completed-stay review flow:** Ineligible review rejection was verified; submitting a review after a genuinely completed stay has not yet been tested end-to-end.
+- **Automated testing:** API integration, component, and end-to-end tests (e.g., cross-account ownership/IDOR checks) are not yet automated.
+- **Free-tier cold starts:** Render's free tier spins down after inactivity, causing an initial delay on the first request.
 
 ## Developer
 
 **D Kalviin Joshua**  
-Full Stack Developer Intern â€” **Sapphire IQ**  
-B.Tech, Computer Science and Engineering  
-SRM Institute of Science and Technology
-
+Full Stack Developer Intern — Sapphire IQ  
+B.Tech, Computer Science and Engineering, SRM Institute of Science and Technology  
 GitHub: [@KalviinJoshua](https://github.com/KalviinJoshua)
-
-## Acknowledgment
-
-Developed as a full-stack engineering project during the **Sapphire IQ internship**, with a focus on practical frontend development, backend APIs, database integration, authorization, deployment, and testing.
-
----
-
-**Project status:** Deployed and manually tested; further production hardening is documented above.
