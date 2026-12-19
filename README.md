@@ -12,8 +12,6 @@ A full-stack accommodation discovery and booking application inspired by Airbnb.
 | Backend Health Check | https://airbnb-clone-api-mglh.onrender.com/api/health |
 | Source Code | https://github.com/KalviinJoshua/airbnb-clone |
 
-> Note: The backend runs on Render's free tier, so the first request after inactivity may experience a cold-start delay.
-
 ## Features
 
 ### Guest
@@ -190,7 +188,6 @@ Never commit `.env` files or real credentials to version control.
 | --- | --- | --- | --- |
 | `VITE_API_URL` | Yes | Base URL of the backend API including `/api` | `http://localhost:5000/api` |
 
-> **Security note:** Variables prefixed with `VITE_` are embedded into the client bundle and exposed to the browser. Never place secrets or database credentials in `client/.env`.
 
 ## Deployment
 
